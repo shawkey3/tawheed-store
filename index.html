@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التوحيد والنور | لبيع حسابات إبيك جيمز</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            crimson: '#8B1525',
+                            red: '#A31621',
+                            gold: '#F5B82E',
+                            goldLight: '#E0A82E',
+                            dark: '#0F0F12',
+                            card: '#18181D',
+                            cardHover: '#22222A',
+                            discord: '#5865F2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0F0F12;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+        .hero-bg {
+            background: radial-gradient(circle at 20% 20%, rgba(139, 21, 37, 0.45) 0%, rgba(15, 15, 18, 0) 52%),
+                        radial-gradient(circle at 80% 80%, rgba(163, 22, 33, 0.28) 0%, rgba(15, 15, 18, 0) 50%),
+                        #0F0F12;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F0F12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8B1525;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A31621;
+        }
+        .gold-glow:hover {
+            box-shadow: 0 0 25px rgba(245, 184, 46, 0.35);
+        }
+        .crimson-glow {
+            box-shadow: 0 10px 40px -10px rgba(139, 21, 37, 0.6);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 260px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: modalPop 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-brand-dark">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[150] bg-emerald-600 text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+        <span id="toast-message" class="font-bold text-sm">تمت العملية بنجاح!</span>
+    </div>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-brand-dark/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-crimson to-brand-red border border-brand-gold/40 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 24L14 10H50L56 24H8Z" fill="#0F0F12"/>
+                            <path d="M20 10L17 24H26L28 10H20Z" fill="#F5B82E"/>
+                            <path d="M36 10L38 24H47L44 10H36Z" fill="#F5B82E"/>
+                            <path d="M8 24C8 27.3 11.1 30 14.8 30C18.5 30 21.6 27.3 21.6 24C21.6 27.3 24.7 30 28.4 30C32.1 30 35.2 27.3 35.2 24C35.2 27.3 38.3 30 42 30C45.7 30 48.8 27.3 48.8 24C48.8 27.3 51.9 30 55.6 30" stroke="#F5B82E" stroke-width="2" stroke-linecap="round"/>
+                            <rect x="14" y="38" width="36" height="6" rx="2" fill="#E0A82E"/>
+                            <circle cx="22" cy="50" r="6" stroke="#F5B82E" stroke-width="2.5" fill="#18181D"/>
+                            <circle cx="42" cy="50" r="6" stroke="#F5B82E" stroke-width="2.5" fill="#18181D"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-black text-brand-gold leading-tight tracking-tight">التوحيد والنور</span>
+                        <span class="block text-[11px] text-gray-400 font-semibold">لبيع حسابات إبيك جيمز</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-gray-300">
+                    <a href="#home" class="hover:text-brand-gold transition-colors">الرئيسية</a>
+                    <a href="#accounts" class="hover:text-brand-gold transition-colors">الحسابات</a>
+                    <a href="#vouches" class="hover:text-brand-gold transition-colors">دلائل الثقة</a>
+                    <a href="#payments" class="hover:text-brand-gold transition-colors">طرق الدفع</a>
+                    <a href="#faq" class="hover:text-brand-gold transition-colors">الأسئلة الشائعة</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openAdminModal()" class="inline-flex items-center gap-2 bg-brand-card hover:bg-brand-cardHover border border-white/15 hover:border-brand-gold/50 text-gray-200 hover:text-brand-gold text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition-all" title="إدارة المتجر">
+                        <i class="fa-solid fa-gear"></i>
+                        <span class="hidden sm:inline">لوحة التحكم</span>
+                    </button>
+                    <a href="https://discord.gg/TgNr7hr7Rm" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-l from-brand-gold to-brand-goldLight text-brand-dark font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-lg gold-glow transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-discord text-lg"></i>
+                        <span>سيرفر الديسكورد</span>
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-xl bg-brand-card border border-white/10 flex items-center justify-center text-gray-200 hover:text-brand-gold" aria-label="القائمة">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-card border-b border-white/10 px-4 py-4 space-y-3">
+            <a href="#home" class="block py-2 text-gray-200 hover:text-brand-gold font-bold mobile-link">الرئيسية</a>
+            <a href="#accounts" class="block py-2 text-gray-200 hover:text-brand-gold font-bold mobile-link">الحسابات</a>
+            <a href="#vouches" class="block py-2 text-gray-200 hover:text-brand-gold font-bold mobile-link">دلائل الثقة</a>
+            <a href="#payments" class="block py-2 text-gray-200 hover:text-brand-gold font-bold mobile-link">طرق الدفع</a>
+            <a href="#faq" class="block py-2 text-gray-200 hover:text-brand-gold font-bold mobile-link">الأسئلة الشائعة</a>
+            <button onclick="openAdminModal(); document.getElementById('mobile-menu').classList.add('hidden');" class="w-full flex items-center justify-center gap-2 bg-brand-dark border border-white/15 text-brand-gold font-bold py-3 rounded-xl">
+                <i class="fa-solid fa-gear"></i>
+                <span>لوحة تحكم المتجر</span>
+            </button>
+            <a href="https://discord.gg/TgNr7hr7Rm" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-2 bg-brand-gold text-brand-dark font-extrabold py-3 rounded-xl">
+                <i class="fa-brands fa-discord text-lg"></i>
+                <span>انضم لسيرفر الديسكورد</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero-bg pt-32 pb-20 lg:pt-40 lg:pb-28 relative overflow-hidden">
+        <div class="absolute top-24 left-10 w-72 h-72 bg-brand-crimson/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-64 h-64 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 bg-brand-crimson/35 border border-brand-red/60 text-brand-gold px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6 shadow-md">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                مباشر ومحدث لحظياً — تسليم سريع عبر الديسكورد
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6 max-w-4xl mx-auto">
+                <span class="text-brand-gold">التوحيد والنور</span> — لبيع حسابات
+                <span class="bg-gradient-to-l from-brand-red via-red-400 to-brand-gold bg-clip-text text-transparent">إبيك جيمز</span>
+            </h1>
+
+            <p class="text-base sm:text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
+                حسابات آمنة وموثقة بأقوى دلائل الثقة (<strong class="text-white">Fortnite، GTA V، Minecraft، Discord، وحسابات مجمعة</strong>) بأسعار تنافسية وتسليم فوري عبر سيرفر الديسكورد الرسمي.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                <a href="#accounts" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-l from-brand-gold to-brand-goldLight text-brand-dark font-black text-base px-8 py-4 rounded-2xl shadow-xl gold-glow transition-all hover:-translate-y-1">
+                    <i class="fa-solid fa-gamepad text-lg"></i>
+                    <span>تصفح الحسابات</span>
+                </a>
+                <a href="https://discord.gg/TgNr7hr7Rm" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-discord hover:bg-indigo-500 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl transition-all hover:-translate-y-1">
+                    <i class="fa-brands fa-discord text-xl"></i>
+                    <span>انضم لسيرفر الديسكورد</span>
+                </a>
+            </div>
+
+            <div class="inline-flex flex-wrap items-center justify-center gap-4 sm:gap-8 bg-brand-card/75 border border-white/10 backdrop-blur-sm px-6 py-4 rounded-2xl">
+                <div class="flex items-center gap-2.5 text-sm font-bold text-gray-200">
+                    <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+                    <span>+500 عملية بيع ناجحة</span>
+                </div>
+                <span class="hidden sm:block text-white/20">|</span>
+                <div class="flex items-center gap-2.5 text-sm font-bold text-gray-200">
+                    <i class="fa-solid fa-shield-halved text-brand-gold text-lg"></i>
+                    <span>دلائل ثقة موثقة</span>
+                </div>
+                <span class="hidden sm:block text-white/20">|</span>
+                <div class="flex items-center gap-2.5 text-sm font-bold text-gray-200">
+                    <i class="fa-solid fa-bolt text-brand-red text-lg"></i>
+                    <span>تسليم سريع</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Interactive Accounts Catalog -->
+    <section id="accounts" class="py-20 lg:py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-brand-gold text-sm font-extrabold uppercase tracking-wider">عروض محدثة تلقائياً</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 mb-4">كتالوج الحسابات المتاحة</h2>
+                <p class="text-gray-400 text-sm sm:text-base">اختر الحساب المناسب واضغط "اطلب الآن" لعرض بيانات التحويل وإرسال الإيصال على سيرفر الديسكورد.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div id="filter-buttons" class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-gold text-brand-dark shadow-lg transition-all">الكل</button>
+                <button data-filter="fortnite" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/40 transition-all">فورتنايت</button>
+                <button data-filter="gta" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/40 transition-all">GTA V</button>
+                <button data-filter="minecraft" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/40 transition-all">ماين كرافت</button>
+                <button data-filter="bundle" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/40 transition-all">حسابات مجمعة</button>
+                <button data-filter="discord" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/40 transition-all">ديسكورد</button>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="accounts-loading" class="text-center py-12">
+                <i class="fa-solid fa-circle-notch fa-spin text-3xl text-brand-gold mb-3"></i>
+                <p class="text-gray-400 font-bold text-sm">جاري تحميل أحدث الحسابات...</p>
+            </div>
+
+            <!-- Accounts Grid -->
+            <div id="accounts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+                <!-- Cards rendered dynamically from Firestore -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="accounts-empty" class="hidden text-center py-16 bg-brand-card/50 border border-white/10 rounded-3xl">
+                <i class="fa-solid fa-box-open text-4xl text-gray-500 mb-3"></i>
+                <p class="text-gray-300 font-bold mb-1">لا توجد حسابات في هذه الفئة حالياً</p>
+                <p class="text-xs text-gray-500">يمكنك إضافة حسابات جديدة من لوحة التحكم في الأعلى.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Vouches / Trust Section -->
+    <section id="vouches" class="py-20 lg:py-24 bg-gradient-to-b from-brand-crimson/15 via-brand-dark to-brand-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-2 text-emerald-400 text-sm font-extrabold mb-2">
+                    <i class="fa-solid fa-certificate"></i>
+                    موثق بالآلاف من التعاملات
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-4">دلائل الثقة وآراء العملاء</h2>
+                <p class="text-gray-400 text-sm sm:text-base">كل تعاملاتنا موثقة بالصور وإثباتات التسليم داخل سيرفر الديسكورد الرسمي.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+                <div class="bg-brand-card border border-white/10 rounded-2xl p-6 text-center crimson-glow">
+                    <div class="text-3xl sm:text-4xl font-black text-brand-gold mb-1">+500</div>
+                    <div class="text-xs sm:text-sm font-bold text-gray-300">عملية بيع ناجحة</div>
+                </div>
+                <div class="bg-brand-card border border-white/10 rounded-2xl p-6 text-center crimson-glow">
+                    <div class="text-3xl sm:text-4xl font-black text-emerald-400 mb-1">4.9/5</div>
+                    <div class="text-xs sm:text-sm font-bold text-gray-300">تقييم العملاء</div>
+                </div>
+                <div class="bg-brand-card border border-white/10 rounded-2xl p-6 text-center crimson-glow">
+                    <div class="text-3xl sm:text-4xl font-black text-white mb-1">+350</div>
+                    <div class="text-xs sm:text-sm font-bold text-gray-300">دليل ثقة موثق</div>
+                </div>
+                <div class="bg-brand-card border border-white/10 rounded-2xl p-6 text-center crimson-glow">
+                    <div class="text-3xl sm:text-4xl font-black text-brand-red mb-1">24/7</div>
+                    <div class="text-xs sm:text-sm font-bold text-gray-300">دعم وتسليم سريع</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-brand-card border border-white/10 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-crimson text-brand-gold font-black flex items-center justify-center">م</div>
+                            <div>
+                                <div class="font-bold text-white text-sm flex items-center gap-1.5">
+                                    محمد طارق
+                                    <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>
+                                </div>
+                                <div class="text-[11px] text-gray-400">عميل موثق — ديسكورد</div>
+                            </div>
+                        </div>
+                        <span class="bg-amber-500/15 text-brand-gold border border-brand-gold/30 text-[11px] font-bold px-2.5 py-1 rounded-lg">Fortnite</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">"أفضل متجر اتعاملت معاه، حولت فودافون كاش على الرقم وبعت الإيصال في السيرفر واستلمت الحساب في دقيقتين بكل بياناته."</p>
+                    <div class="flex items-center gap-1 text-brand-gold text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card border border-white/10 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-indigo-900 text-indigo-300 font-black flex items-center justify-center">ي</div>
+                            <div>
+                                <div class="font-bold text-white text-sm flex items-center gap-1.5">
+                                    يوسف علاء
+                                    <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>
+                                </div>
+                                <div class="text-[11px] text-gray-400">عميل موثق — ديسكورد</div>
+                            </div>
+                        </div>
+                        <span class="bg-red-500/15 text-red-400 border border-red-500/30 text-[11px] font-bold px-2.5 py-1 rounded-lg">حساب مجمع</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">"دفعت بـ باي بال والحساب وصلني فورًا. دلائل الثقة جوه السيرفر كتيرة جدًا وده اللي خلاني أشتري وأنا مطمن."</p>
+                    <div class="flex items-center gap-1 text-brand-gold text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card border border-white/10 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-900 text-emerald-300 font-black flex items-center justify-center">أ</div>
+                            <div>
+                                <div class="font-bold text-white text-sm flex items-center gap-1.5">
+                                    أحمد سيد
+                                    <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>
+                                </div>
+                                <div class="text-[11px] text-gray-400">عميل موثق — ديسكورد</div>
+                            </div>
+                        </div>
+                        <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-bold px-2.5 py-1 rounded-lg">GTA V</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">"ثاني مرة أتعامل مع التوحيد والنور، الأسعار ممتازة والحساب شغال أونلاين وسيرفرات RP بدون أي مشاكل. ثقة مليون بالمية."</p>
+                    <div class="flex items-center gap-1 text-brand-gold text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="https://discord.gg/TgNr7hr7Rm" target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-brand-discord hover:bg-indigo-500 text-white font-extrabold px-8 py-4 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5">
+                    <i class="fa-brands fa-discord text-xl"></i>
+                    <span>شاهد جميع دلائل الثقة على الديسكورد</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Payment Methods Section -->
+    <section id="payments" class="py-20 lg:py-24 bg-brand-card/35 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-gold text-sm font-extrabold">دفع سهل وآمن</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 mb-4">طرق الدفع المعتمدة</h2>
+                <p class="text-gray-400 text-sm sm:text-base">يمكنك نسخ رقم فودافون كاش أو إيميل باي بال بضغطة واحدة وإرسال صورة التحويل على الديسكورد.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-brand-card border border-white/10 hover:border-red-500/50 rounded-2xl p-7 flex flex-col justify-between transition-all hover:-translate-y-1">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-red-600/20 text-red-500 flex items-center justify-center text-2xl mb-5 border border-red-500/30">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-2">فودافون كاش (Vodafone Cash)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">الدفع الأسرع داخل مصر. حوّل المبلغ ثم أرسل لقطة شاشة على سيرفر الديسكورد.</p>
+                    </div>
+                    <div class="bg-brand-dark border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <span class="font-mono font-bold text-brand-gold text-sm tracking-wide" dir="ltr">01014677906</span>
+                        <button onclick="window.copyText('01014677906', 'تم نسخ رقم فودافون كاش بنجاح!')" class="px-3 py-1.5 rounded-lg bg-brand-crimson hover:bg-brand-red text-white text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>نسخ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card border border-white/10 hover:border-blue-400/50 rounded-2xl p-7 flex flex-col justify-between transition-all hover:-translate-y-1">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-600/20 text-blue-400 flex items-center justify-center text-2xl mb-5 border border-blue-400/30">
+                            <i class="fa-brands fa-paypal"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-2">باي بال (PayPal)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">متاح للدفع الدولي من أي مكان في العالم. أرسل المبلغ إلى الإيميل الرسمي أدناه.</p>
+                    </div>
+                    <div class="bg-brand-dark border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <span class="font-mono font-bold text-brand-gold text-xs sm:text-sm truncate" dir="ltr">mahmourzakria@gmail.com</span>
+                        <button onclick="window.copyText('mahmourzakria@gmail.com', 'تم نسخ إيميل باي بال بنجاح!')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>نسخ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card border border-white/10 hover:border-sky-400/50 rounded-2xl p-7 flex flex-col justify-between transition-all hover:-translate-y-1">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-2xl mb-5 border border-sky-400/30">
+                            <i class="fa-brands fa-bitcoin"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-2">لايت كوين (Litecoin)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">متاح الدفع بالعملات الرقمية (LTC) عند الطلب المباشر داخل تذكرة في سيرفر الديسكورد.</p>
+                    </div>
+                    <a href="https://discord.gg/TgNr7hr7Rm" target="_blank" rel="noopener" class="w-full bg-brand-dark hover:bg-brand-discord border border-white/10 hover:border-brand-discord text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-discord text-base"></i>
+                        <span>اطلب العنوان عبر الديسكورد</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FAQ Section -->
+    <section id="faq" class="py-20 lg:py-24 border-t border-white/5">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-brand-gold text-sm font-extrabold">إجابات سريعة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">الأسئلة الشائعة</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item active bg-brand-card border border-white/10 rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-brand-gold transition-colors">
+                        <span>كيف أشتري وأستلم الحساب؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-brand-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-5 text-gray-300 text-sm leading-relaxed">
+                        اختر الحساب من الكتالوج، ثم قم بتحويل المبلغ عبر <strong class="text-white">فودافون كاش (01014677906)</strong> أو <strong class="text-white">باي بال (mahmourzakria@gmail.com)</strong>، وبعدها أرسل صورة الإيصال مع ملخص الطلب داخل سيرفر الديسكورد وسيتم تسليمك فورًا.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-brand-card border border-white/10 rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-brand-gold transition-colors">
+                        <span>كم تستغرق سرعة التسليم؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-brand-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-5 text-gray-300 text-sm leading-relaxed">
+                        بمجرد تأكيد التحويل وإرسال الإيصال في سيرفر الديسكورد، يتم تسليم بيانات الحساب لك خلال <strong class="text-white">دقائق معدودة</strong>.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-brand-card border border-white/10 rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-brand-gold transition-colors">
+                        <span>كيف أتحقق من دلائل الثقة (Vouches)؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-brand-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-5 text-gray-300 text-sm leading-relaxed">
+                        انضم إلى سيرفر الديسكورد الرسمي من <a href="https://discord.gg/TgNr7hr7Rm" target="_blank" rel="noopener" class="text-brand-gold underline font-bold">هذا الرابط</a> وتصفح روم دلائل الثقة (Vouches) لمشاهدة مئات التقييمات وإثباتات التسليم الحقيقية.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="bg-brand-card border-t border-white/10 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10 text-center md:text-right">
+                <div>
+                    <h3 class="text-2xl font-black text-brand-gold mb-2">التوحيد والنور</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">متجرك الموثوق لبيع حسابات إبيك جيمز (Fortnite, GTA V, Minecraft, Discord) بأقوى دلائل ثقة.</p>
+                </div>
+
+                <div class="space-y-2.5 text-sm">
+                    <h4 class="font-bold text-white mb-3">بيانات الدفع والتواصل</h4>
+                    <div class="flex items-center justify-center md:justify-start gap-2 text-gray-300">
+                        <i class="fa-solid fa-wallet text-red-500"></i>
+                        <span>فودافون كاش:</span>
+                        <button onclick="window.copyText('01014677906', 'تم نسخ رقم فودافون كاش!')" class="font-mono font-bold text-brand-gold hover:underline" dir="ltr">01014677906</button>
+                    </div>
+                    <div class="flex items-center justify-center md:justify-start gap-2 text-gray-300">
+                        <i class="fa-brands fa-paypal text-blue-400"></i>
+                        <span>باي بال:</span>
+                        <button onclick="window.copyText('mahmourzakria@gmail.com', 'تم نسخ إيميل باي بال!')" class="font-mono font-bold text-brand-gold hover:underline text-xs sm:text-sm" dir="ltr">mahmourzakria@gmail.com</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end justify-center gap-3">
+                    <a href="https://discord.gg/TgNr7hr7Rm" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 bg-brand-discord hover:bg-indigo-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition-all">
+                        <i class="fa-brands fa-discord text-xl"></i>
+                        <span>انضم لسيرفر الديسكورد</span>
+                    </a>
+                    <button onclick="openAdminModal()" class="text-xs text-gray-400 hover:text-brand-gold font-bold flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>دخول إدارة المتجر</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-gray-500 font-semibold">
+                © 2026 التوحيد والنور لبيع حسابات إبيك جيمز — جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div id="order-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-brand-card border border-brand-gold/30 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative modal-pop max-h-[92vh] overflow-y-auto">
+            <button id="close-modal" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 flex items-center justify-center transition-colors" aria-label="إغلاق">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="text-center mb-5">
+                <span class="inline-block bg-brand-crimson/40 text-brand-gold text-xs font-extrabold px-3 py-1 rounded-full mb-2">إتمام الطلب</span>
+                <h3 id="modal-title" class="text-xl font-black text-white leading-snug">اسم الحساب</h3>
+                <p id="modal-desc" class="text-xs sm:text-sm text-gray-400 mt-1">تفاصيل الحساب</p>
+            </div>
+
+            <div class="bg-brand-dark rounded-2xl p-4 border border-white/10 mb-5 flex items-center justify-between">
+                <span class="text-sm font-bold text-gray-300">السعر المطلوب:</span>
+                <div class="text-left">
+                    <span id="modal-price-egp" class="block text-xl font-black text-brand-gold leading-none">0 ج.م</span>
+                    <span id="modal-price-usd" class="block text-xs font-bold text-gray-400 mt-1">$0</span>
+                </div>
+            </div>
+
+            <div class="space-y-3 mb-5">
+                <p class="text-xs font-bold text-gray-300">اختر وسيلة التحويل وانسخ البيانات:</p>
+
+                <div class="bg-brand-dark border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-[11px] font-bold text-red-400 mb-0.5"><i class="fa-solid fa-wallet ml-1"></i> فودافون كاش</div>
+                        <div class="font-mono font-bold text-white text-sm" dir="ltr">01014677906</div>
+                    </div>
+                    <button onclick="window.copyText('01014677906', 'تم نسخ رقم فودافون كاش!')" class="px-3 py-2 rounded-lg bg-brand-crimson hover:bg-brand-red text-white text-xs font-bold transition-colors shrink-0">
+                        <i class="fa-regular fa-copy ml-1"></i>نسخ
+                    </button>
+                </div>
+
+                <div class="bg-brand-dark border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-[11px] font-bold text-blue-400 mb-0.5"><i class="fa-brands fa-paypal ml-1"></i> باي بال (PayPal)</div>
+                        <div class="font-mono font-bold text-white text-xs sm:text-sm truncate" dir="ltr">mahmourzakria@gmail.com</div>
+                    </div>
+                    <button onclick="window.copyText('mahmourzakria@gmail.com', 'تم نسخ إيميل باي بال!')" class="px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors shrink-0">
+                        <i class="fa-regular fa-copy ml-1"></i>نسخ
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <button id="copy-order-btn" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ ملخص الطلب</span>
+                </button>
+                <a href="https://discord.gg/TgNr7hr7Rm" target="_blank" rel="noopener" class="w-full py-3.5 rounded-xl bg-brand-discord hover:bg-indigo-500 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg transition-all">
+                    <i class="fa-brands fa-discord text-lg"></i>
+                    <span>أرسل الإيصال على ديسكورد</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="admin-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="bg-brand-card border border-brand-gold/40 rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative modal-pop max-h-[92vh] overflow-y-auto">
+            <button onclick="closeAdminModal()" class="absolute top-5 left-5 w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 flex items-center justify-center transition-colors" aria-label="إغلاق">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
+                <div class="w-11 h-11 rounded-xl bg-brand-crimson text-brand-gold flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-black text-white">لوحة تحكم متجر التوحيد والنور</h3>
+                    <p class="text-xs text-gray-400">أضف، عدّل، احذف، أو غيّر حالة الحسابات في الوقت الفعلي</p>
+                </div>
+            </div>
+
+            <!-- Add / Edit Form -->
+            <form id="admin-form" class="bg-brand-dark border border-white/10 rounded-2xl p-5 mb-8">
+                <h4 id="admin-form-title" class="text-base font-extrabold text-brand-gold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>إضافة حساب جديد</span>
+                </h4>
+                <input type="hidden" id="edit-account-id">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1.5">اسم الحساب</label>
+                        <input id="acc-title" type="text" required placeholder="مثال: حساب Fortnite نادر" class="w-full bg-brand-card border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1.5">الفئة</label>
+                        <select id="acc-category" class="w-full bg-brand-card border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                            <option value="fortnite">Fortnite (فورتنايت)</option>
+                            <option value="gta">GTA V</option>
+                            <option value="minecraft">Minecraft (ماين كرافت)</option>
+                            <option value="bundle">حساب مجمع (Epic Games)</option>
+                            <option value="discord">Discord (ديسكورد)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1.5">السعر بالمصري (ج.م)</label>
+                        <input id="acc-price-egp" type="number" required min="1" placeholder="850" class="w-full bg-brand-card border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1.5">السعر بالدولار (USD)</label>
+                        <input id="acc-price-usd" type="number" required min="0.5" step="0.5" placeholder="17" class="w-full bg-brand-card border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-gray-300 mb-1.5">وصف الحساب ومحتوياته</label>
+                        <textarea id="acc-desc" rows="2" required placeholder="مثال: إيميل أساسي، سكنات نادرة + 1500 V-Bucks..." class="w-full bg-brand-card border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1.5">حالة الحساب</label>
+                        <select id="acc-status" class="w-full bg-brand-card border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                            <option value="available">متاح للبيع</option>
+                            <option value="sold">تم البيع</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1.5">مميزات مختصرة (مفصولة بفاصلة)</label>
+                        <input id="acc-features" type="text" placeholder="إيميل أساسي, تسليم سريع, مضمون" class="w-full bg-brand-card border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="submit" id="admin-submit-btn" class="bg-gradient-to-l from-brand-gold to-brand-goldLight text-brand-dark font-extrabold text-sm px-6 py-3 rounded-xl shadow-lg gold-glow transition-all hover:scale-105">
+                        <i class="fa-solid fa-floppy-disk ml-1.5"></i>
+                        <span>حفظ الحساب</span>
+                    </button>
+                    <button type="button" id="admin-cancel-edit" class="hidden bg-white/10 hover:bg-white/15 text-gray-200 font-bold text-sm px-5 py-3 rounded-xl transition-colors">
+                        إلغاء التعديل
+                    </button>
+                </div>
+            </form>
+
+            <!-- Manage Existing Accounts -->
+            <div>
+                <h4 class="text-base font-extrabold text-white mb-4 flex items-center justify-between">
+                    <span>الحسابات الحالية (<span id="admin-count">0</span>)</span>
+                    <span class="text-xs text-emerald-400 font-bold"><i class="fa-solid fa-wifi ml-1"></i> متصل لحظياً</span>
+                </h4>
+                <div id="admin-accounts-list" class="space-y-3">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK & Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            onSnapshot,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            doc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global Environment Variables (Rule 1 & Auth Priority)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let allAccounts = [];
+        let currentFilter = 'all';
+        let selectedAccount = null;
+
+        const defaultSeedAccounts = [
+            {
+                category: 'fortnite',
+                title: 'حساب Fortnite نادر',
+                description: 'يحتوي على سكنات مميزة وفأس Reaper + 1500 V-Bucks جاهز للعب المباشر.',
+                features: ['إيميل أساسي', 'تسليم سريع', 'ضمان كامل'],
+                priceEgp: 850,
+                priceUsd: 17,
+                status: 'available',
+                createdAt: Date.now()
+            },
+            {
+                category: 'bundle',
+                title: 'حساب Epic Games مجمع ضخم',
+                description: 'GTA V + God of War + EA SPORTS FC 24 في حساب واحد متكامل.',
+                features: ['3 ألعاب ضخمة', 'كامل الوصول', 'سعر اقتصادي'],
+                priceEgp: 600,
+                priceUsd: 12,
+                status: 'available',
+                createdAt: Date.now() - 1000
+            },
+            {
+                category: 'gta',
+                title: 'حساب GTA V Online',
+                description: 'إيميل أساسي كامل، شغال على PC ويدعم الأونلاين وسيرفرات RP.',
+                features: ['إيميل أساسي', 'يدعم FiveM', 'مضمون'],
+                priceEgp: 250,
+                priceUsd: 5,
+                status: 'available',
+                createdAt: Date.now() - 2000
+            },
+            {
+                category: 'minecraft',
+                title: 'حساب Minecraft أصلي',
+                description: 'كامل الوصول (Java & Bedrock) مع إمكانية تغيير الإيميل والباسورد.',
+                features: ['تغيير كامل البيانات', 'شغال Hypixel', 'دائم'],
+                priceEgp: 450,
+                priceUsd: 9,
+                status: 'available',
+                createdAt: Date.now() - 3000
+            },
+            {
+                category: 'discord',
+                title: 'اشتراك Discord Nitro شهر',
+                description: 'تفعيل رسمي لمدة شهر كامل مع كافة مميزات البوست والإيموجي.',
+                features: ['تفعيل فوري', 'آمن 100%', 'دعم فني'],
+                priceEgp: 120,
+                priceUsd: 2.5,
+                status: 'available',
+                createdAt: Date.now() - 4000
+            }
+        ];
+
+        const categoryMeta = {
+            fortnite: { icon: 'fa-solid fa-crosshairs', color: 'text-brand-gold bg-yellow-900/30', label: 'فورتنايت' },
+            gta: { icon: 'fa-solid fa-car-burst', color: 'text-emerald-400 bg-emerald-900/30', label: 'GTA V' },
+            minecraft: { icon: 'fa-solid fa-cubes', color: 'text-green-400 bg-green-900/30', label: 'ماين كرافت' },
+            bundle: { icon: 'fa-solid fa-layer-group', color: 'text-red-400 bg-red-900/30', label: 'حساب مجمع' },
+            discord: { icon: 'fa-brands fa-discord', color: 'text-indigo-400 bg-indigo-900/30', label: 'ديسكورد' }
+        };
+
+        // Toast Helper
+        let toastTimer = null;
+        window.showToast = function(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-[150] ${isError ? 'bg-red-600' : 'bg-emerald-600'} text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 pointer-events-none`;
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        };
+
+        // Copy Helper
+        window.copyText = function(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                window.showToast(successMsg || 'تم النسخ بنجاح!');
+            } catch (err) {
+                window.showToast('تعذر النسخ، يرجى النسخ يدوياً', true);
+            }
+            document.body.removeChild(textarea);
+        };
+
+        // Render Storefront Cards
+        function renderAccounts() {
+            const grid = document.getElementById('accounts-grid');
+            const loading = document.getElementById('accounts-loading');
+            const empty = document.getElementById('accounts-empty');
+
+            loading.classList.add('hidden');
+            const filtered = currentFilter === 'all'
+                ? allAccounts
+                : allAccounts.filter(acc => acc.category === currentFilter);
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            filtered.forEach(acc => {
+                const meta = categoryMeta[acc.category] || categoryMeta.bundle;
+                const isSold = acc.status === 'sold';
+                const badgeClass = isSold
+                    ? 'bg-red-500/20 text-red-400 border-red-500/40'
+                    : 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
+                const badgeText = isSold ? 'تم البيع' : 'متاح الآن';
+                const features = Array.isArray(acc.features) ? acc.features : [];
+
+                const card = document.createElement('div');
+                card.className = `bg-brand-card border ${isSold ? 'border-white/5 opacity-75' : 'border-white/10 hover:border-brand-gold/40'} rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-lg`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl ${meta.color} flex items-center justify-center text-2xl">
+                                <i class="${meta.icon}"></i>
+                            </div>
+                            <span class="text-[11px] font-bold px-3 py-1 rounded-full border ${badgeClass}">${badgeText}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">${acc.title}</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">${acc.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            ${features.map(f => `<span class="text-[11px] font-semibold bg-white/5 text-gray-300 px-2.5 py-1 rounded-lg border border-white/5"><i class="fa-solid fa-check text-emerald-400 ml-1"></i>${f}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="block text-xl font-black text-brand-gold leading-tight">${acc.priceEgp} ج.م</span>
+                            <span class="block text-xs font-bold text-gray-400">$${acc.priceUsd} USD</span>
+                        </div>
+                        ${isSold
+                            ? `<button disabled class="bg-white/5 text-gray-500 font-bold text-sm px-5 py-2.5 rounded-xl cursor-not-allowed">تم البيع</button>`
+                            : `<button onclick="window.openOrderModal('${acc.id}')" class="bg-gradient-to-l from-brand-gold to-brand-goldLight text-brand-dark font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-md gold-glow transition-all hover:scale-105">اطلب الآن</button>`
+                        }
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Render Admin List
+        function renderAdminList() {
+            const list = document.getElementById('admin-accounts-list');
+            document.getElementById('admin-count').textContent = allAccounts.length;
+            list.innerHTML = '';
+
+            if (allAccounts.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-gray-500 text-sm font-bold">لا توجد حسابات حالياً. أضف أول حساب من النموذج أعلاه.</div>`;
+                return;
+            }
+
+            allAccounts.forEach(acc => {
+                const isSold = acc.status === 'sold';
+                const row = document.createElement('div');
+                row.className = 'bg-brand-dark border border-white/10 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap mb-1">
+                            <span class="font-bold text-white text-sm">${acc.title}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isSold ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'}">${isSold ? 'تم البيع' : 'متاح'}</span>
+                        </div>
+                        <div class="text-xs text-gray-400">${acc.priceEgp} ج.م ($${acc.priceUsd}) • ${(categoryMeta[acc.category]?.label) || acc.category}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                        <button onclick="window.toggleAccountStatus('${acc.id}', '${acc.status}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${isSold ? 'border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10' : 'border-amber-500/40 text-brand-gold hover:bg-amber-500/10'} transition-colors">
+                            ${isSold ? 'إرجاع متاح' : 'تحديد تم البيع'}
+                        </button>
+                        <button onclick="window.startEditAccount('${acc.id}')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 text-xs font-bold transition-colors">
+                            <i class="fa-solid fa-pen ml-1"></i>تعديل
+                        </button>
+                        <button onclick="window.deleteAccount('${acc.id}')" class="px-3 py-1.5 rounded-lg bg-red-600/20 text-red-400 hover:bg-red-600/30 text-xs font-bold transition-colors">
+                            <i class="fa-solid fa-trash ml-1"></i>حذف
+                        </button>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        // Order Modal Functions
+        window.openOrderModal = function(id) {
+            selectedAccount = allAccounts.find(a => a.id === id);
+            if (!selectedAccount) return;
+
+            document.getElementById('modal-title').textContent = selectedAccount.title;
+            document.getElementById('modal-desc').textContent = selectedAccount.description;
+            document.getElementById('modal-price-egp').textContent = `${selectedAccount.priceEgp} ج.م`;
+            document.getElementById('modal-price-usd').textContent = `$${selectedAccount.priceUsd} USD`;
+
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        document.getElementById('close-modal').addEventListener('click', () => {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        document.getElementById('order-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'order-modal') {
+                e.currentTarget.classList.add('hidden');
+                e.currentTarget.classList.remove('flex');
+            }
+        });
+
+        document.getElementById('copy-order-btn').addEventListener('click', () => {
+            if (!selectedAccount) return;
+            const summary = `طلب جديد من متجر التوحيد والنور:\n- الحساب: ${selectedAccount.title}\n- السعر: ${selectedAccount.priceEgp} ج.م ($${selectedAccount.priceUsd})\n- فودافون كاش: 01014677906\n- باي بال: mahmourzakria@gmail.com`;
+            window.copyText(summary, 'تم نسخ ملخص الطلب! أرسله مع الإيصال على الديسكورد');
+        });
+
+        // Admin Modal Controls
+        window.openAdminModal = function() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+        window.closeAdminModal = function() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+        document.getElementById('admin-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'admin-modal') window.closeAdminModal();
+        });
+
+        // Admin CRUD Operations
+        const adminForm = document.getElementById('admin-form');
+        const editIdInput = document.getElementById('edit-account-id');
+        const cancelEditBtn = document.getElementById('admin-cancel-edit');
+        const formTitle = document.getElementById('admin-form-title');
+
+        function resetAdminForm() {
+            adminForm.reset();
+            editIdInput.value = '';
+            formTitle.innerHTML = `<i class="fa-solid fa-plus-circle"></i><span>إضافة حساب جديد</span>`;
+            cancelEditBtn.classList.add('hidden');
+        }
+        cancelEditBtn.addEventListener('click', resetAdminForm);
+
+        window.startEditAccount = function(id) {
+            const acc = allAccounts.find(a => a.id === id);
+            if (!acc) return;
+            editIdInput.value = acc.id;
+            document.getElementById('acc-title').value = acc.title;
+            document.getElementById('acc-category').value = acc.category;
+            document.getElementById('acc-price-egp').value = acc.priceEgp;
+            document.getElementById('acc-price-usd').value = acc.priceUsd;
+            document.getElementById('acc-desc').value = acc.description;
+            document.getElementById('acc-status').value = acc.status || 'available';
+            document.getElementById('acc-features').value = Array.isArray(acc.features) ? acc.features.join(', ') : '';
+            formTitle.innerHTML = `<i class="fa-solid fa-pen"></i><span>تعديل حساب: ${acc.title}</span>`;
+            cancelEditBtn.classList.remove('hidden');
+            adminForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        adminForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || !db) {
+                window.showToast('يرجى الانتظار حتى يكتمل الاتصال بقاعدة البيانات', true);
+                return;
+            }
+
+            const title = document.getElementById('acc-title').value.trim();
+            const category = document.getElementById('acc-category').value;
+            const priceEgp = Number(document.getElementById('acc-price-egp').value);
+            const priceUsd = Number(document.getElementById('acc-price-usd').value);
+            const description = document.getElementById('acc-desc').value.trim();
+            const status = document.getElementById('acc-status').value;
+            const rawFeatures = document.getElementById('acc-features').value.trim();
+            const features = rawFeatures
+                ? rawFeatures.split(',').map(s => s.trim()).filter(Boolean)
+                : ['تسليم سريع', 'ضمان تشغيل'];
+
+            const payload = { title, category, priceEgp, priceUsd, description, status, features };
+            const editId = editIdInput.value;
+
+            try {
+                if (editId) {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'accounts', editId);
+                    await updateDoc(docRef, payload);
+                    window.showToast('تم تحديث بيانات الحساب بنجاح!');
+                } else {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'accounts');
+                    await addDoc(colRef, { ...payload, createdAt: Date.now() });
+                    window.showToast('تمت إضافة الحساب الجديد للمتجر!');
+                }
+                resetAdminForm();
+            } catch (err) {
+                console.error(err);
+                window.showToast('حدث خطأ أثناء حفظ البيانات', true);
+            }
+        });
+
+        window.toggleAccountStatus = async function(id, currentStatus) {
+            if (!currentUser || !db) return;
+            const newStatus = currentStatus === 'sold' ? 'available' : 'sold';
+            try {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'accounts', id), { status: newStatus });
+                window.showToast(newStatus === 'sold' ? 'تم تغيير الحالة إلى: تم البيع' : 'تمت إعادة الحساب كمتاح للبيع');
+            } catch (err) {
+                console.error(err);
+                window.showToast('تعذر تغيير الحالة', true);
+            }
+        };
+
+        window.deleteAccount = async function(id) {
+            if (!currentUser || !db) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'accounts', id));
+                window.showToast('تم حذف الحساب من المتجر بنجاح');
+            } catch (err) {
+                console.error(err);
+                window.showToast('تعذر حذف الحساب', true);
+            }
+        };
+
+        // Filter buttons
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-gold', 'text-brand-dark', 'shadow-lg');
+                    b.classList.add('bg-brand-card', 'text-gray-300', 'border', 'border-white/10');
+                });
+                btn.classList.remove('bg-brand-card', 'text-gray-300', 'border', 'border-white/10');
+                btn.classList.add('bg-brand-gold', 'text-brand-dark', 'shadow-lg');
+                currentFilter = btn.dataset.filter;
+                renderAccounts();
+            });
+        });
+
+        // FAQ Accordion & Mobile Menu
+        document.querySelectorAll('.faq-toggle').forEach(btn => {
+            btn.addEventListener('click', () => btn.parentElement.classList.toggle('active'));
+        });
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Initialize Firebase Auth & Real-Time Firestore Listener
+        async function initApp() {
+            if (!firebaseConfig) {
+                allAccounts = defaultSeedAccounts.map((a, idx) => ({ id: `demo-${idx}`, ...a }));
+                renderAccounts();
+                renderAdminList();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'accounts');
+                let seeded = false;
+
+                onSnapshot(colRef, async (snapshot) => {
+                    if (snapshot.empty && !seeded) {
+                        seeded = true;
+                        for (const item of defaultSeedAccounts) {
+                            await addDoc(colRef, item);
+                        }
+                        return;
+                    }
+                    allAccounts = snapshot.docs
+                        .map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                    renderAccounts();
+                    renderAdminList();
+                }, (error) => {
+                    console.error('Firestore listener error:', error);
+                    window.showToast('تعذر الاتصال بقاعدة البيانات', true);
+                });
+            } catch (err) {
+                console.error('Firebase init error:', err);
+                window.showToast('حدث خطأ في تهيئة المتجر', true);
+            }
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
